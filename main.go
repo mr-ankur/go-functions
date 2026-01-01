@@ -5,25 +5,17 @@ import "fmt"
 type transformFn func(int) int
 
 func main() {
-	numbers := []int{1, 2, 3, 4}
-	moreNumbers := []int{5, 1, 3}
-	doubled := transformNumbers(&numbers, double)
-	tripled := transformNumbers(&numbers, triple)
+	numbers := []int{1, 2, 3}
 
-	fmt.Println(doubled)
-	fmt.Println(tripled)
+	// Anonymous function
+	transformed := transformNumbers(&numbers, func(number int) int {
+		return number * 2
+	})
 
-	transformFn1 := getTransformerFunction(&numbers)
-	transformFn2 := getTransformerFunction(&moreNumbers)
-
-	transformedNumbers := transformNumbers(&numbers, transformFn1)
-	moreTransformedNumbers := transformNumbers(&moreNumbers, transformFn2)
-
-	fmt.Println(transformedNumbers)
-	fmt.Println(moreTransformedNumbers)
+	fmt.Println(transformed)
 }
 
-func transformNumbers(numbers *[]int, transform transformFn) []int {
+func transformNumbers(numbers *[]int, transform func(int) int) []int {
 	transformedNumbers := []int{}
 
 	for _, val := range *numbers {
@@ -31,20 +23,4 @@ func transformNumbers(numbers *[]int, transform transformFn) []int {
 	}
 
 	return transformedNumbers
-}
-
-func getTransformerFunction(numbers *[]int) transformFn {
-	if (*numbers)[0] == 1 {
-		return double
-	} else {
-		return triple
-	}
-}
-
-func double(val int) int {
-	return val * 2
-}
-
-func triple(val int) int {
-	return val * 3
 }
