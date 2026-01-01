@@ -1,25 +1,19 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
 func main() {
-	fact := factorial(5)
-	fmt.Println(fact)
+	// numbers := []int{1, 4, 5}
+	sum := sumup(1, 3, 6, 9)
+	fmt.Println(sum)
 }
 
-func factorial(number int) int {
-	if number == 0 {
-		return 1
+func sumup(startingValue int, numbers ...int) int {
+	sum := startingValue
+
+	for _, val := range numbers {
+		sum += val
 	}
 
-	return number * factorial(number-1)
-	// result := 1
-
-	// for i := 1; i <= number; i++ {
-	// 	result *= i
-	// }
-
-	// return result
+	return sum
 }
