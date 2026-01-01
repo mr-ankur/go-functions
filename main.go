@@ -1,39 +1,25 @@
 package main
 
-import "fmt"
-
-type transformFn func(int) int
+import (
+	"fmt"
+)
 
 func main() {
-	numbers := []int{1, 2, 3}
-	double := getTransformer(2)
-	triple := getTransformer(3)
-
-	// Anonymous function
-	transformed := transformNumbers(&numbers, func(number int) int {
-		return number * 2
-	})
-
-	doubled := transformNumbers(&numbers, double)
-	tripled := transformNumbers(&numbers, triple)
-
-	fmt.Println(transformed)
-	fmt.Println(doubled)
-	fmt.Println(tripled)
+	fact := factorial(5)
+	fmt.Println(fact)
 }
 
-func transformNumbers(numbers *[]int, transform func(int) int) []int {
-	transformedNumbers := []int{}
-
-	for _, val := range *numbers {
-		transformedNumbers = append(transformedNumbers, transform(val))
+func factorial(number int) int {
+	if number == 0 {
+		return 1
 	}
 
-	return transformedNumbers
-}
+	return number * factorial(number-1)
+	// result := 1
 
-func getTransformer(factor int) func(int) int {
-	return func(number int) int {
-		return number * factor
-	}
+	// for i := 1; i <= number; i++ {
+	// 	result *= i
+	// }
+
+	// return result
 }
